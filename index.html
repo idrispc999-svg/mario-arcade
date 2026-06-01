@@ -1,1 +1,140 @@
-<!DOCTYPE html><html lang="en"><head>    <meta charset="UTF-8">    <meta name="viewport" content="width=device-width, initial-scale=1.0">    <title>Super Mario World Arcade</title>    <style>        body, html {            margin: 0;            padding: 0;            background-color: #000;            width: 100%;            height: 100%;            display: flex;            justify-content: center;            align-items: center;            overflow: hidden;            font-family: sans-serif;        }        #game-holder {            width: 100%;            height: 100%;            max-width: 800px; /* Limits size on ultra-wide screens */            aspect-ratio: 4 / 3; /* Matches classic CRT gaming proportions */        }    </style></head><body>    <div id="game-holder">        <div id="game"></div>    </div>    <script>        EJS_player = "#game";        EJS_core = "snes"; // Tells EmulatorJS to load the SNES core        EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";                // This tells the emulator to look for the ROM file in the exact same directory        EJS_gameUrl = "smw.smc";                 // Interface Customization        EJS_startOnLoaded = false;        EJS_startButtonName = "Click to Start Mario World";    </script>        <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Idris's Retro Arcade</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            background-color: #0c0c0e;
+            color: #fff;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Menu Setup */
+        #menu-container {
+            text-align: center;
+            z-index: 10;
+            max-width: 1200px;
+            width: 100%;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.7);
+            letter-spacing: 3px;
+            font-weight: 800;
+        }
+        .menu-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Visual Box Art Game Cards */
+        .game-card {
+            background: #1a1a1f;
+            border: 3px solid #333;
+            width: 200px;
+            border-radius: 12px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.25s ease-in-out;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+        }
+        .game-card img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 3px solid #333;
+        }
+        .game-title {
+            padding: 15px 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            background: #111115;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hover Glow Effects */
+        .game-card:hover {
+            border-color: #e52521; /* Mario Red */
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 12px 25px rgba(229, 37, 33, 0.5);
+        }
+        .game-card:hover .game-title {
+            background: #e52521;
+        }
+
+        /* Emulator Frame Box */
+        #game-holder {
+            display: none;
+            width: 100%;
+            height: 100%;
+            max-width: 950px;
+            aspect-ratio: 4 / 3;
+        }
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="menu-container">
+        <h1>SELECT A GAME</h1>
+        <div class="menu-grid">
+            
+            <div class="game-card" onclick="launchGame('snes', 'smw.smc')">
+                <img src="https://cdn.thegamesdb.net/images/thumb/boxart/front/108267-1.jpg" alt="Super Mario World Cover">
+                <div class="game-title">Super Mario World</div>
+            </div>
+
+            <div class="game-card" onclick="launchGame('nds', 'nsmb.nds')">
+                <img src="https://cdn.thegamesdb.net/images/thumb/boxart/front/6859-1.jpg" alt="New Super Mario Bros Cover">
+                <div class="game-title">New Super Mario Bros.</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="game-holder">
+        <div id="game"></div>
+    </div>
+
+    <script>
+        function launchGame(coreName, romUrl) {
+            document.getElementById('menu-container').style.display = 'none';
+            document.getElementById('game-holder').style.display = 'block';
+
+            EJS_player = "#game";
+            EJS_core = coreName;
+            EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+            EJS_gameUrl = romUrl;
+            
+            EJS_startOnLoaded = true;
+
+            const loader = document.createElement('script');
+            loader.src = "https://cdn.emulatorjs.org/stable/data/loader.js";
+            document.body.appendChild(loader);
+        }
+    </script>
+
+</body>
+</html>
