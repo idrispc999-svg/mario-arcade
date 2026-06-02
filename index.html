@@ -73,7 +73,7 @@
 
         /* Hover Glow Effects */
         .game-card:hover {
-            border-color: #e52521; /* Mario Red */
+            border-color: #e52521; /* Mario Red / Shrek Green pop */
             transform: translateY(-10px) scale(1.03);
             box-shadow: 0 12px 25px rgba(229, 37, 33, 0.5);
         }
@@ -106,9 +106,9 @@
                 <div class="game-title">Super Mario World</div>
             </div>
 
-            <div class="game-card" onclick="launchGame('nds', 'nsmb.nds')">
-                <img src="https://cdn.thegamesdb.net/images/thumb/boxart/front/6859-1.jpg" alt="New Super Mario Bros Cover">
-                <div class="game-title">New Super Mario Bros.</div>
+            <div class="game-card" onclick="launchGame('gba', 'shrek2.gba')">
+                <img src="https://cdn.thegamesdb.net/images/thumb/boxart/front/3684-1.jpg" alt="Shrek 2 Cover">
+                <div class="game-title">Shrek 2 (GBA)</div>
             </div>
 
         </div>
@@ -124,7 +124,7 @@
             document.getElementById('game-holder').style.display = 'block';
 
             EJS_player = "#game";
-            EJS_core = coreName;
+            EJS_core = coreName; // Will pass 'gba' automatically for Shrek
             EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
             EJS_gameUrl = romUrl;
             
